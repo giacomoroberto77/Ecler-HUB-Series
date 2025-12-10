@@ -1,0 +1,181 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Ecler HUB",
+        "description": "Enter the details to connect to the Ecler HUB audio processor. Default port is {default_port}.",
+        "data": {
+          "host": "IP Address",
+          "port": "TCP Port",
+          "name": "Device name (optional)",
+          "model": "Model"
+        },
+        "data_description": {
+          "host": "IP address of the Ecler HUB device",
+          "port": "TCP port for TP-NET protocol (default: 5800)",
+          "name": "Custom name for the device",
+          "model": "Select your HUB device model"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the device. Check the IP address and port.",
+      "already_configured": "This device is already configured."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ecler HUB Options",
+        "description": "Configure advanced integration options.",
+        "data": {
+          "polling_interval": "Polling interval (seconds)",
+          "subscribe_vu": "Enable VU meter subscription"
+        },
+        "data_description": {
+          "polling_interval": "Interval between status update requests",
+          "subscribe_vu": "Enable real-time VU meter updates"
+        }
+      }
+    }
+  },
+  "entity": {
+    "media_player": {
+      "zone": {
+        "name": "Zone {zone_number}"
+      }
+    },
+    "sensor": {
+      "connection": {
+        "name": "Connection Status"
+      },
+      "input_vu": {
+        "name": "Input {input_number} VU"
+      },
+      "output_vu": {
+        "name": "Output {output_number} VU"
+      }
+    },
+    "number": {
+      "input_level": {
+        "name": "Input {input_number} Level"
+      },
+      "input_bass": {
+        "name": "Input {input_number} Bass"
+      },
+      "input_mid": {
+        "name": "Input {input_number} Mid"
+      },
+      "input_treble": {
+        "name": "Input {input_number} Treble"
+      },
+      "output_bass": {
+        "name": "Zone {output_number} Bass"
+      },
+      "output_mid": {
+        "name": "Zone {output_number} Mid"
+      },
+      "output_treble": {
+        "name": "Zone {output_number} Treble"
+      },
+      "output_general_volume": {
+        "name": "Zone {output_number} General Volume"
+      }
+    },
+    "switch": {
+      "input_mute": {
+        "name": "Input {input_number} Mute"
+      },
+      "output_general_mute": {
+        "name": "Zone {output_number} General Mute"
+      }
+    }
+  },
+  "services": {
+    "recall_preset": {
+      "name": "Recall Preset",
+      "description": "Recall a preset saved on the Ecler HUB device.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Preset number to recall (1-20)"
+        }
+      }
+    },
+    "set_input_level": {
+      "name": "Set Input Level",
+      "description": "Set the volume level of an input channel.",
+      "fields": {
+        "input": {
+          "name": "Input",
+          "description": "Input channel number"
+        },
+        "level": {
+          "name": "Level",
+          "description": "Volume level (0-100)"
+        }
+      }
+    },
+    "set_input_eq": {
+      "name": "Set Input EQ",
+      "description": "Set the equalization of an input channel.",
+      "fields": {
+        "input": {
+          "name": "Input",
+          "description": "Input channel number"
+        },
+        "bass": {
+          "name": "Bass",
+          "description": "Bass gain (0-100, 50=neutral)"
+        },
+        "mid": {
+          "name": "Mid",
+          "description": "Mid gain (0-100, 50=neutral)"
+        },
+        "treble": {
+          "name": "Treble",
+          "description": "Treble gain (0-100, 50=neutral)"
+        }
+      }
+    },
+    "set_output_eq": {
+      "name": "Set Output EQ",
+      "description": "Set the equalization of an output zone.",
+      "fields": {
+        "output": {
+          "name": "Output",
+          "description": "Output zone number"
+        },
+        "bass": {
+          "name": "Bass",
+          "description": "Bass gain (0-100, 50=neutral)"
+        },
+        "mid": {
+          "name": "Mid",
+          "description": "Mid gain (0-100, 50=neutral)"
+        },
+        "treble": {
+          "name": "Treble",
+          "description": "Treble gain (0-100, 50=neutral)"
+        }
+      }
+    },
+    "set_source_selection": {
+      "name": "Set Source",
+      "description": "Set the audio source for an output zone.",
+      "fields": {
+        "output": {
+          "name": "Output",
+          "description": "Output zone number"
+        },
+        "source": {
+          "name": "Source",
+          "description": "Input channel number to select"
+        }
+      }
+    }
+  }
+}

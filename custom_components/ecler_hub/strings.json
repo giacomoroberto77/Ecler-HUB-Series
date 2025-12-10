@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura Ecler HUB",
+        "description": "Inserisci i dati per connetterti al processore audio Ecler HUB. La porta predefinita è {default_port}.",
+        "data": {
+          "host": "Indirizzo IP",
+          "port": "Porta TCP",
+          "name": "Nome dispositivo (opzionale)",
+          "model": "Modello"
+        },
+        "data_description": {
+          "host": "Indirizzo IP del dispositivo Ecler HUB",
+          "port": "Porta TCP per il protocollo TP-NET (default: 5800)",
+          "name": "Nome personalizzato per il dispositivo",
+          "model": "Seleziona il modello del tuo dispositivo HUB"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi al dispositivo. Verifica l'indirizzo IP e la porta.",
+      "already_configured": "Questo dispositivo è già configurato."
+    },
+    "abort": {
+      "already_configured": "Questo dispositivo è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Ecler HUB",
+        "description": "Configura le opzioni avanzate dell'integrazione.",
+        "data": {
+          "polling_interval": "Intervallo polling (secondi)",
+          "subscribe_vu": "Abilita sottoscrizione VU meter"
+        },
+        "data_description": {
+          "polling_interval": "Intervallo tra le richieste di aggiornamento stato",
+          "subscribe_vu": "Attiva gli aggiornamenti real-time dei VU meter"
+        }
+      }
+    }
+  },
+  "services": {
+    "recall_preset": {
+      "name": "Richiama Preset",
+      "description": "Richiama un preset salvato sul dispositivo Ecler HUB.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Numero del preset da richiamare (1-20)"
+        }
+      }
+    },
+    "set_input_level": {
+      "name": "Imposta Livello Ingresso",
+      "description": "Imposta il livello di volume di un canale di ingresso.",
+      "fields": {
+        "input": {
+          "name": "Ingresso",
+          "description": "Numero del canale di ingresso"
+        },
+        "level": {
+          "name": "Livello",
+          "description": "Livello di volume (0-100)"
+        }
+      }
+    },
+    "set_input_eq": {
+      "name": "Imposta EQ Ingresso",
+      "description": "Imposta l'equalizzazione di un canale di ingresso.",
+      "fields": {
+        "input": {
+          "name": "Ingresso",
+          "description": "Numero del canale di ingresso"
+        },
+        "bass": {
+          "name": "Bassi",
+          "description": "Guadagno bassi (0-100, 50=neutro)"
+        },
+        "mid": {
+          "name": "Medi",
+          "description": "Guadagno medi (0-100, 50=neutro)"
+        },
+        "treble": {
+          "name": "Alti",
+          "description": "Guadagno alti (0-100, 50=neutro)"
+        }
+      }
+    },
+    "set_output_eq": {
+      "name": "Imposta EQ Uscita",
+      "description": "Imposta l'equalizzazione di una zona di uscita.",
+      "fields": {
+        "output": {
+          "name": "Uscita",
+          "description": "Numero della zona di uscita"
+        },
+        "bass": {
+          "name": "Bassi",
+          "description": "Guadagno bassi (0-100, 50=neutro)"
+        },
+        "mid": {
+          "name": "Medi",
+          "description": "Guadagno medi (0-100, 50=neutro)"
+        },
+        "treble": {
+          "name": "Alti",
+          "description": "Guadagno alti (0-100, 50=neutro)"
+        }
+      }
+    },
+    "set_source_selection": {
+      "name": "Imposta Sorgente",
+      "description": "Imposta la sorgente audio per una zona di uscita.",
+      "fields": {
+        "output": {
+          "name": "Uscita",
+          "description": "Numero della zona di uscita"
+        },
+        "source": {
+          "name": "Sorgente",
+          "description": "Numero del canale di ingresso da selezionare"
+        }
+      }
+    }
+  }
+}

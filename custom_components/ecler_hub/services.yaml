@@ -1,0 +1,156 @@
+# Servizi per l'integrazione Ecler HUB Series
+
+recall_preset:
+  name: Richiama Preset
+  description: Richiama un preset salvato sul dispositivo Ecler HUB
+  fields:
+    preset:
+      name: Preset
+      description: Numero del preset da richiamare (1-20)
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+
+set_input_level:
+  name: Imposta Livello Ingresso
+  description: Imposta il livello di volume di un canale di ingresso
+  fields:
+    input:
+      name: Ingresso
+      description: Numero del canale di ingresso
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    level:
+      name: Livello
+      description: Livello di volume (0-100)
+      required: true
+      example: 75
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+
+set_input_eq:
+  name: Imposta EQ Ingresso
+  description: Imposta l'equalizzazione di un canale di ingresso
+  fields:
+    input:
+      name: Ingresso
+      description: Numero del canale di ingresso
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    bass:
+      name: Bassi
+      description: Guadagno bassi (0-100, 50=neutro)
+      required: false
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+    mid:
+      name: Medi
+      description: Guadagno medi (0-100, 50=neutro)
+      required: false
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+    treble:
+      name: Alti
+      description: Guadagno alti (0-100, 50=neutro)
+      required: false
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+
+set_output_eq:
+  name: Imposta EQ Uscita
+  description: Imposta l'equalizzazione di una zona di uscita
+  fields:
+    output:
+      name: Uscita
+      description: Numero della zona di uscita
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    bass:
+      name: Bassi
+      description: Guadagno bassi (0-100, 50=neutro)
+      required: false
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+    mid:
+      name: Medi
+      description: Guadagno medi (0-100, 50=neutro)
+      required: false
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+    treble:
+      name: Alti
+      description: Guadagno alti (0-100, 50=neutro)
+      required: false
+      example: 50
+      selector:
+        number:
+          min: 0
+          max: 100
+          mode: slider
+
+set_source_selection:
+  name: Imposta Sorgente
+  description: Imposta la sorgente audio per una zona di uscita
+  fields:
+    output:
+      name: Uscita
+      description: Numero della zona di uscita
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+    source:
+      name: Sorgente
+      description: Numero del canale di ingresso da selezionare
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
